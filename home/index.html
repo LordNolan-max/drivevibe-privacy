@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveVibe GPS Navigator: directions with personality</title>
+<meta name="description" content="Turn by turn GPS navigation with 5 AI voice packs, from Southern charm to Military Cadence. Live traffic, fast rerouting and clear arrival.">
+<meta property="og:title" content="DriveVibe GPS Navigator">
+<meta property="og:description" content="Turn by turn GPS with 5 AI voice packs, from Southern charm to Military Cadence.">
+<meta property="og:image" content="https://lordnolan-max.github.io/drivevibe-privacy/home/assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root {
+    --navy: #081230; --deep: #0a266e; --blue: #208aef; --cyan: #40d6ff; --amber: #ffb830;
+    --text: #eaf1ff; --muted: #a9b8d8; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  main { overflow-x: clip; }
+  body {
+    margin: 0; color: var(--text); background: var(--navy);
+    font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* background glow and waves */
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(32,138,239,0.45), transparent 60%),
+      radial-gradient(700px 500px at -10% 40%, rgba(64,214,255,0.16), transparent 60%),
+      linear-gradient(180deg, #081230 0%, #0a1d55 55%, #081230 100%); }
+
+  /* nav */
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(8,18,48,0.6); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.95rem; }
+  .nav nav a:hover { color: var(--text); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px;
+    font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-play { background: #fff; color: #0b1a44; box-shadow: 0 10px 30px rgba(32,138,239,0.35); }
+  .btn-play svg { width: 22px; height: 22px; }
+  .btn-play small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: .04em; opacity: .7; line-height: 1; }
+  .btn-play span { line-height: 1.1; text-align: left; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); background: var(--card); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 40px; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    background: rgba(255,184,48,0.12); color: var(--amber); border: 1px solid rgba(255,184,48,0.35); }
+  h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1.04; margin: 18px 0 16px; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; color: var(--amber); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.9rem; color: var(--text); }
+
+  /* phones */
+  .phones { position: relative; height: 600px; }
+  .phone { position: absolute; width: 270px; border-radius: 38px; padding: 10px; background: #0d1530;
+    border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 6px rgba(255,255,255,0.03); }
+  .phone img { display: block; width: 100%; border-radius: 29px; }
+  .phone.back { left: 0; top: 70px; transform: rotate(-7deg); opacity: .92; }
+  .phone.front { right: 10px; top: 0; transform: rotate(4deg); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-12px); } }
+  .wave { position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; transform: translate(-50%,-50%);
+    border-radius: 50%; border: 1px solid rgba(64,214,255,0.18); z-index: -1; }
+  .wave.w2 { width: 420px; height: 420px; border-color: rgba(64,214,255,0.26); }
+  .wave.w3 { width: 700px; height: 700px; border-color: rgba(64,214,255,0.1); }
+
+  /* sections */
+  section { padding: 80px 0; }
+  .eyebrow { color: var(--cyan); font-weight: 700; letter-spacing: .14em; font-size: 0.8rem; text-transform: uppercase; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.01em; }
+  h2 em { font-style: normal; color: var(--amber); }
+  .sub { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
+
+  /* voice packs */
+  .packs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 36px; }
+  .pack { padding: 22px 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+    transition: transform .2s ease, border-color .2s ease; }
+  .pack:hover { transform: translateY(-4px); border-color: rgba(255,184,48,0.5); }
+  .pack .emoji { font-size: 1.9rem; }
+  .pack h3 { margin: 12px 0 6px; font-size: 1.08rem; }
+  .pack p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+  .pack .quote { margin-top: 12px; font-size: 0.88rem; color: var(--amber); font-style: italic; }
+  .note { margin-top: 18px; color: var(--muted); font-size: 0.9rem; }
+
+  /* features */
+  .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  .shot { width: 290px; margin: 0 auto; }
+  .shot .phone { position: relative; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+  .feat { padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+  .feat .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 1.15rem;
+    background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+  .feat h3 { margin: 12px 0 4px; font-size: 1.02rem; }
+  .feat p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+  /* gallery */
+  .gallery { display: flex; gap: 18px; overflow-x: auto; padding: 30px 4px 20px; scroll-snap-type: x mandatory; }
+  .gallery figure { flex: 0 0 220px; margin: 0; scroll-snap-align: start; }
+  .gallery .phone { position: relative; width: 100%; border-radius: 30px; padding: 8px; }
+  .gallery .phone img { border-radius: 23px; }
+  .gallery figcaption { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+
+  /* premium */
+  .premium { border-radius: 28px; padding: 46px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 34px; align-items: center;
+    background: linear-gradient(135deg, rgba(32,138,239,0.28), rgba(64,214,255,0.08)); border: 1px solid rgba(64,214,255,0.3); }
+  .price { padding: 28px; border-radius: 22px; background: rgba(8,18,48,0.65); border: 1px solid var(--line); text-align: center; }
+  .price .amt { font-size: 3rem; font-weight: 800; line-height: 1; }
+  .price .amt small { font-size: 1rem; font-weight: 600; color: var(--muted); }
+  .price .trial { display: inline-block; margin: 14px 0 6px; padding: 6px 12px; border-radius: 999px; background: var(--amber); color: #2a1a00; font-weight: 700; font-size: 0.88rem; }
+  .price p { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; }
+  .ticks { list-style: none; padding: 0; margin: 22px 0 0; }
+  .ticks li { padding-left: 30px; position: relative; margin-bottom: 10px; }
+  .ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--cyan); color: var(--navy); font-size: 0.75rem; font-weight: 800; display: grid; place-items: center; }
+
+  /* privacy + cta */
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .final { text-align: center; padding-top: 90px; padding-bottom: 90px; }
+  .final .cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: space-between; align-items: center; }
+  .foot a { color: var(--muted); text-decoration: none; margin-right: 18px; }
+  .foot a:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .phone.front { animation: none; } }
+
+  @media (max-width: 980px) {
+    .packs { grid-template-columns: repeat(2, 1fr); }
+    .premium { grid-template-columns: 1fr; padding: 30px; }
+  }
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    .hero { padding-top: 44px; text-align: center; }
+    .lead { margin: 0 auto; }
+    .cta, .chips { justify-content: center; }
+    .phones { height: 520px; max-width: 420px; margin: 0 auto; }
+    .phone { width: 230px; }
+    .wave { width: 380px; height: 380px; } .wave.w2 { width: 290px; height: 290px; } .wave.w3 { display: none; }
+    .nav nav { display: none; }
+    .trust { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .packs, .grid { grid-template-columns: 1fr; }
+    .phones { height: 450px; }
+    .phone { width: 200px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">DriveVibe</a>
+    <nav>
+      <a href="#voices">Voice packs</a>
+      <a href="#features">Features</a>
+      <a href="#premium">Premium</a>
+      <a href="https://lordnolan-max.github.io/drivevibe-privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="pill">🎙️ 5 AI voice packs</span>
+      <h1>Directions with <em>personality.</em></h1>
+      <p class="lead">DriveVibe is turn by turn GPS navigation that talks like you want it to. Search a place, see the whole route, and drive with spoken directions in the voice that fits your mood.</p>
+      <div class="cta">
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.drivevide.gpsnav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.8 0-2.3z"/><path fill="#00f076" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#ff3a44" d="m13.4 12 3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
+          <span><small>GET IT ON</small>Google Play</span>
+        </a>
+        <a class="btn btn-ghost" href="#voices">Meet the voices</a>
+      </div>
+      <div class="chips">
+        <span class="chip">🧭 Spoken turns</span>
+        <span class="chip">⚡ Fast rerouting</span>
+        <span class="chip">🚦 Live traffic</span>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="wave w3"></div><div class="wave"></div><div class="wave w2"></div>
+      <div class="phone back"><img src="assets/voices.webp" alt=""></div>
+      <div class="phone front"><img src="assets/navigation.webp" alt=""></div>
+    </div>
+  </div>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Pick your vibe</div>
+        <h2>Five voices. <em>Zero</em> boring turns.</h2>
+        <p class="sub">Every pack is an AI generated voice with its own lines for turns, reroutes and arrival. Play a preview of every pack for free before you choose.</p>
+      </div>
+      <div class="packs">
+        <div class="pack reveal"><div class="emoji">🌻</div><h3>Southern</h3><p>Warm and sweet Southern charm.</p></div>
+        <div class="pack reveal"><div class="emoji">🤠</div><h3>Country</h3><p>An easygoing cowboy who calls you partner.</p><div class="quote">"Easy partner, hang a right."</div></div>
+        <div class="pack reveal"><div class="emoji">🎧</div><h3>Urban Slang</h3><p>Cool, upbeat street talk.</p></div>
+        <div class="pack reveal"><div class="emoji">🎩</div><h3>British Comedy</h3><p>Posh, polite and cheeky.</p></div>
+        <div class="pack reveal"><div class="emoji">🎖️</div><h3>Military Cadence</h3><p>Drill sergeant commands.</p></div>
+      </div>
+      <p class="note">Voice packs are AI generated voices. The Standard voice is free for everyone.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap split">
+      <div class="shot reveal"><div class="phone"><img src="assets/reroute.webp" alt="DriveVibe finding a new route after a missed turn"></div></div>
+      <div class="reveal">
+        <div class="eyebrow">Navigation that keeps up</div>
+        <h2>Missed a turn? New route in <em>seconds.</em></h2>
+        <p class="sub">DriveVibe watches the road with you, so you spend less time lost and more time enjoying the drive.</p>
+        <div class="grid">
+          <div class="feat"><div class="ic">🗣️</div><h3>Spoken turn by turn</h3><p>Clear directions with street names, right on time.</p></div>
+          <div class="feat"><div class="ic">🚦</div><h3>Live traffic</h3><p>Switches to a faster route when one saves you real time.</p></div>
+          <div class="feat"><div class="ic">📍</div><h3>The right door</h3><p>Routes go to the place itself, so you arrive at the right entrance.</p></div>
+          <div class="feat"><div class="ic">🌙</div><h3>Screen off friendly</h3><p>Keeps guiding with the screen off or while you use another app.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="gallery reveal">
+        <figure><div class="phone"><img src="assets/route_preview.webp" alt="Route preview" loading="lazy"></div><figcaption>See the whole route first</figcaption></figure>
+        <figure><div class="phone"><img src="assets/navigation.webp" alt="Turn by turn navigation" loading="lazy"></div><figcaption>Turn by turn, out loud</figcaption></figure>
+        <figure><div class="phone"><img src="assets/voices.webp" alt="Voice packs" loading="lazy"></div><figcaption>Pick your voice</figcaption></figure>
+        <figure><div class="phone"><img src="assets/reroute.webp" alt="Fast reroute" loading="lazy"></div><figcaption>Fast rerouting</figcaption></figure>
+        <figure><div class="phone"><img src="assets/arrival.webp" alt="Arrival" loading="lazy"></div><figcaption>Clear arrival</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="premium">
+    <div class="wrap">
+      <div class="premium reveal">
+        <div>
+          <div class="eyebrow">DriveVibe Premium</div>
+          <h2>Unlock every <em>voice.</em></h2>
+          <p class="sub">The Standard voice is free. Premium unlocks all 5 AI voice packs for directions, reroutes and arrival.</p>
+          <ul class="ticks">
+            <li>All 5 AI voice packs</li>
+            <li>Personality on every turn, reroute and arrival</li>
+            <li>Cancel anytime in Google Play</li>
+          </ul>
+        </div>
+        <div class="price">
+          <div class="amt">$4.99 <small>/ year</small></div>
+          <div class="trial">7 day free trial</div>
+          <p>For new subscribers. Renews automatically each year until you cancel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Privacy first</div>
+        <h2>Your drive is <em>yours.</em></h2>
+        <p class="sub">DriveVibe uses your location only to show your position, plan routes and guide you.</p>
+      </div>
+      <div class="trust">
+        <div class="feat reveal"><div class="ic">🙅</div><h3>No accounts</h3><p>Nothing to sign up for. Just open the app and drive.</p></div>
+        <div class="feat reveal"><div class="ic">🚫</div><h3>No ads, no tracking</h3><p>No ads and no tracking tools inside the app.</p></div>
+        <div class="feat reveal"><div class="ic">🔒</div><h3>Never sold</h3><p>We never sell your information. <a href="https://lordnolan-max.github.io/drivevibe-privacy/">Read the policy</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap final reveal">
+    <h2>Ready to give your drive a <em>vibe?</em></h2>
+    <p class="sub" style="margin: 0 auto;">Free to download. Try every voice pack free for 7 days.</p>
+    <div class="cta">
+      <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.drivevide.gpsnav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.9-.5.9-1.8 0-2.3z"/><path fill="#00f076" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#ff3a44" d="m13.4 12 3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
+        <span><small>GET IT ON</small>Google Play</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 DriveVibe LLC. Always follow traffic laws and keep your eyes on the road.</div>
+    <div>
+      <a href="https://lordnolan-max.github.io/drivevibe-privacy/">Privacy policy</a>
+      <a href="mailto:lordnolan@drivevibrations.com">lordnolan@drivevibrations.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
